@@ -55,10 +55,10 @@ def build():
     leg = lambda c, t: f'<span class="ds-lg"><i style="background:{c}"></i>{t}</span>'
     spine = ('<div class="ds-panel"><div class="ds-spine"><div class="ds-sr ds-sh"><div>Art</div><div>Content</div><div>Type</div><div>Status</div><div>Editors</div><div>Updated</div><div>Release</div><div>Blockers</div></div>'
              + srow('community.jpg', 'Community, S6-E6', 'Episode', 'appr', ['lund'], '1 h ago', '10 Feb (2d overdue)', 'None', 'sp-red')
-             + srow('lupin-s4.jpg', 'Lupin, S4-E2', 'Episode', 'rev', ['rivard', 'ferrer'], '4 min ago', '14 Feb (2d)', 'None', 'sp-amber')
-             + srow('community.jpg', 'Community · S6-E5', 'Episode', 'prog', ['duval'], '20 min ago', '17 Feb (5d)', '3 fields', 'sp-amber')
-             + srow('lss.jpg', 'Long Story Short, S1-E3', 'Episode', 'pend', ['sorensen'], '2 d ago', '8 Mar (24d)', 'None', '')
-             + srow('lupin-s4.jpg', 'Lupin · S4-E7 (FR)', 'Episode', 'prog', ['cro', 'lund'], '1 h ago', '17 Mar (33d)', '5 fields', '')
+             + srow('lupin-s4.jpg', 'Lupin, S4-E2', 'Episode', 'rev', ['rivard', 'ferrer'], '4 min ago', '14 Feb (2d left)', 'None', 'sp-amber')
+             + srow('community.jpg', 'Community · S6-E5', 'Episode', 'prog', ['duval'], '20 min ago', '17 Feb (5d left)', '3 fields', 'sp-amber')
+             + srow('lss.jpg', 'Long Story Short, S1-E3', 'Episode', 'pend', ['sorensen'], '2 d ago', '8 Mar (24d left)', 'None', '')
+             + srow('lupin-s4.jpg', 'Lupin · S4-E7 (FR)', 'Episode', 'prog', ['cro', 'lund'], '1 h ago', '17 Mar (33d left)', '5 fields', '')
              + '</div>'
              + note('Rows turn amber when the release is within 7 days and red once the date has passed without publishing. Driven by days until release, never by row position or waiting time. The status chip stays the same.') + '</div>')
     def prov(tag, tagcls, icon, f, n):
@@ -149,7 +149,7 @@ CSS = '''
 .ds-sh,.ds-sr{display:grid;grid-template-columns:56px minmax(150px,2fr) .9fr 1.3fr 1fr 1fr 1.4fr 1fr;gap:16px;align-items:center;padding:9px 14px}
 .ds-sh{color:#78756F;letter-spacing:.06em;text-transform:uppercase;font-size:10px;border-bottom:1px solid #2A2927}
 .ds-sr{color:#D4D2CF;font-size:12px;border-bottom:1px solid #2A2927;transition:background .2s}.ds-sr:hover{background:#1A1A19}.ds-f{transition:border-color .2s,background .2s}.ds-f:hover{border-color:#6A6760}.ds-rr{transition:border-color .2s}.ds-rr:hover{border-color:#3F3E3B}.ds-reqb{transition:opacity .2s}.ds-reqb:hover{opacity:.7}.ds-pr{transition:background .2s}.ds-sr:last-child{border-bottom:0}
-.sp-amber{background:rgba(210,152,63,.09)}.sp-red{background:rgba(236,91,87,.10)}.sp-amber .ds-dt{color:#E0AE62}.sp-red .ds-dt{color:#F08A86}
+.sp-amber{background:#1F1B15}.sp-amber:hover{background:#292217}.sp-red{background:#211717}.sp-red:hover{background:#2C1B1B}.sp-amber .ds-dt{color:#E8C766}.sp-red .ds-dt{color:#F29A98}
 .ds-th{height:28px;border-radius:4px;background:#3A3937 50% 25%/cover}
 .ds-nm{color:#EDEBE8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ds-dt{display:flex;flex-direction:column;gap:2px}.ds-dt small{color:#96938D;font-size:11px}

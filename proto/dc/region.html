@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded',mark);new MutationObserver(mark).ob
 </sc-if>
 </div>
 <div style="position:sticky;top:0;min-width:0;display:flex;flex-direction:column;border-radius:var(--radius-md);background:var(--color-surface);">
-<div style="display:flex;align-items:center;gap:10px;padding:15px 16px 0"><span style="display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:20px;box-sizing:border-box;padding:0 5px 0 calc(5px + .04em);border-radius:var(--radius-md);border:1px solid var(--color-accent-600);background:var(--tint-accent);font-size:10.5px;font-weight:500;letter-spacing:.04em;line-height:1;color:var(--color-accent-300);flex:none">{{ rg.code }}</span><div style="font-size:13px;font-weight:500;color:var(--color-text)">Readiness in {{ rg.name }}</div><div style="flex:1"></div><span style="font-size:11px;color:var(--color-neutral-600)">{{ rgReady }} of {{ rg.epCount }} ready</span></div>
+<div style="display:flex;align-items:center;gap:10px;padding:15px 16px 0"><div style="font-size:13px;font-weight:500;color:var(--color-text)">Readiness in {{ rg.name }}</div><div style="flex:1"></div><span style="font-size:11px;color:var(--color-neutral-600)">{{ rgReady }} of {{ rg.epCount }} ready</span></div>
 <div style="font-size:11.5px;color:var(--color-neutral-500);padding:8px 16px 0;line-height:1.5;text-wrap:pretty">What has to be true before Season 4 can be scheduled for {{ rg.label }}.</div>
 <div style="margin:16px 16px 0;border-radius:var(--radius-md);background:var(--color-surface-sunken);padding:12px 13px">
 <div style="font-size:12px;font-weight:500;color:var(--color-text)">Automatic checks</div>
