@@ -28,16 +28,16 @@ CSS = '''*{box-sizing:border-box}html,body{margin:0}body{background:#0A0A0A;colo
 .chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px 0 8px;border:1px solid;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap}.chip i{width:8px;height:8px;border-radius:50%;background:currentColor}
 .c-prog{color:#A9B6C6;background:#1C2028;border-color:#2C323C}.c-pend{color:#E8A6C4;background:#2A1B23;border-color:#3D2A34}.c-rev{color:#8FC2EF;background:#16222E;border-color:#243444}.c-appr{color:#8FD4A6;background:#16241B;border-color:#24382B}
 .r:not(.h):hover{background:#1A1A19}
-/* A as shown before: Radix step 2 rows, step 11 text */
-.o0 .red{background:#201314}.o0 .red:hover{background:#3B1219}.o0 .red .dt>span{color:#FF9592}
-.o0 .amber{background:#1D180F}.o0 .amber:hover{background:#302008}.o0 .amber .dt>span{color:#FFCA16}
-/* A rows, date text between the bright and the muted version */
-.o1 .red{background:#201314}.o1 .red:hover{background:#3B1219}.o1 .red .dt>span{color:#F29A98}
-.o1 .amber{background:#1D180F}.o1 .amber:hover{background:#302008}.o1 .amber .dt>span{color:#E8C766}
+/* A with the previous Radix rows (maroon on hover) */
+.o0 .red{background:#201314}.o0 .red:hover{background:#3B1219}.o0 .red .dt>span{color:#F29A98}
+.o0 .amber{background:#1D180F}.o0 .amber:hover{background:#302008}.o0 .amber .dt>span{color:#E8C766}
+/* Design system urgency tokens: coral #EC5B57 and amber #D2983F laid over the table surface at low alpha */
+.o1 .red{background:#211717}.o1 .red:hover{background:#2C1B1B}.o1 .red .dt>span{color:#F29A98}
+.o1 .amber{background:#1F1B15}.o1 .amber:hover{background:#292217}.o1 .amber .dt>span{color:#E8C766}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}'''
 
-TXT = {'0': ('A, as before', 'Bright date text.'),
-       '1': ('A rows, softer date', 'Row colours from A, date text one step less bright, still readable. Urgent dates all read the same way: "2d overdue", "2d left".')}
+TXT = {'0': ('Previous', 'Radix dark steps. The red hover turns maroon.'),
+       '1': ('Design system tokens', 'The urgency tokens already in the design system (coral #EC5B57, amber #D2983F), mixed into the table surface at 7% and 12% on hover. Warmer and greyer, no wine tone. Date text unchanged.')}
 
 def page(_opt=None):
     out = ''
@@ -45,4 +45,4 @@ def page(_opt=None):
         t, d = TXT[opt]
         out += f'<h2>{t}</h2><p class="n">{d}</p><div class="sc" style="margin-bottom:40px">{_table(opt)}</div>'
     return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>Urgency A subtle</title><style>{CSS}</style></head><body><div class="w">{out}</div></body></html>')
+            f'<title>Urgency rows</title><style>{CSS}</style></head><body><div class="w">{out}</div></body></html>')
