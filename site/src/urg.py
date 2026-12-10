@@ -1,7 +1,7 @@
 """Preview-only: the release table in three urgency treatments (decision pending, not used by the live page)."""
 ROWS = [('Community · S6-E6', 'Episode', 'appr', 'Approved', 'LU', '1 h ago', '10 Feb', '2d overdue', 'None', 'red'),
-        ('Lupin · S4-E2', 'Episode', 'rev', 'In review', 'RF', '4 min ago', '14 Feb', '2d', 'None', 'amber'),
-        ('Community · S6-E5', 'Episode', 'prog', 'In progress', 'DV', '20 min ago', '17 Feb', '5d', '3 fields', 'amber'),
+        ('Lupin · S4-E2', 'Episode', 'rev', 'In review', 'RF', '4 min ago', '14 Feb', '2d left', 'None', 'amber'),
+        ('Community · S6-E5', 'Episode', 'prog', 'In progress', 'DV', '20 min ago', '17 Feb', '5d left', '3 fields', 'amber'),
         ('Long Story Short · S1-E3', 'Episode', 'pend', 'Pending review', 'SO', '2 d ago', '8 Mar', '', 'None', ''),
         ('Lupin · S4-E7 (FR)', 'Episode', 'prog', 'In progress', 'CL', '1 h ago', '17 Mar', '', '5 fields', '')]
 WARN = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2 14.4 13H1.6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 6.4v3M8 11v.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>'
@@ -31,13 +31,13 @@ CSS = '''*{box-sizing:border-box}html,body{margin:0}body{background:#0A0A0A;colo
 /* A as shown before: Radix step 2 rows, step 11 text */
 .o0 .red{background:#201314}.o0 .red:hover{background:#3B1219}.o0 .red .dt>span{color:#FF9592}
 .o0 .amber{background:#1D180F}.o0 .amber:hover{background:#302008}.o0 .amber .dt>span{color:#FFCA16}
-/* A subtle: a barely warm lift, hover one step up, muted date text */
-.o1 .red{background:#171313}.o1 .red:hover{background:#1F1616}.o1 .red .dt>span{color:#D9A4A2}
-.o1 .amber{background:#16140F}.o1 .amber:hover{background:#1D1A12}.o1 .amber .dt>span{color:#D3BC84}
+/* A rows, date text between the bright and the muted version */
+.o1 .red{background:#201314}.o1 .red:hover{background:#3B1219}.o1 .red .dt>span{color:#F29A98}
+.o1 .amber{background:#1D180F}.o1 .amber:hover{background:#302008}.o1 .amber .dt>span{color:#E8C766}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}'''
 
-TXT = {'0': ('A, as before', 'Radix dark step 2 rows, bright step 11 date.'),
-       '1': ('A, subtle', 'Same logic, a much smaller lift: each urgent row is only a shade warmer than its neighbours, hover goes one step up, the date text is muted. The status chip carries more colour than the row does.')}
+TXT = {'0': ('A, as before', 'Bright date text.'),
+       '1': ('A rows, softer date', 'Row colours from A, date text one step less bright, still readable. Urgent dates all read the same way: "2d overdue", "2d left".')}
 
 def page(_opt=None):
     out = ''
