@@ -76,7 +76,7 @@ def crop(html, expr, css='', extra_js='', extra_after=''):
 SOKO = 'footer.finalfooter{--fb:#D492EC;--ft:#3B1223;--fl:rgba(59,18,35,.28)}'
 
 # add (key, label) pairs here when she asks for backups; empty means no /preview page is built
-TABS = [('urg1', 'Urgency 1'), ('urg2', 'Urgency 2'), ('urg3', 'Urgency 3')]
+TABS = [('urg1', 'Urgency A subtle')]
 
 SHELL = ('<!doctype html><html lang="tr"><head>' + NOINDEX + '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Onizleme</title>'
          '<style>html,body{margin:0;height:100%;background:#161616;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}'
@@ -114,7 +114,7 @@ def make_all(write, home_html, backlot_html, work_fn, bjs, hero3=None):
     if 'ftold' in keys:
         write('preview/ftold/index.html', crop(base, "[document.querySelector('.finalfooter')]"))
     from urg import page as _urg
-    for _n in '123':
+    for _n in '1':
         if 'urg' + _n in keys:
             write('preview/urg%s/index.html' % _n, _urg(_n))
     tabs = {k: ('/footer/' if k == 'ftall' else '/preview/%s/' % k) for k in keys}

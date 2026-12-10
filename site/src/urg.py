@@ -1,7 +1,7 @@
 """Preview-only: the release table in three urgency treatments (decision pending, not used by the live page)."""
-ROWS = [('Community · S6-E6', 'Episode', 'appr', 'Approved', 'LU', '1 h ago', '10 Feb', 'Overdue 2d', 'None', 'red'),
-        ('Lupin · S4-E2', 'Episode', 'rev', 'In review', 'RF', '4 min ago', '14 Feb', 'In 2 days', 'None', 'amber'),
-        ('Community · S6-E5', 'Episode', 'prog', 'In progress', 'DV', '20 min ago', '17 Feb', 'In 5 days', '3 fields', 'amber'),
+ROWS = [('Community · S6-E6', 'Episode', 'appr', 'Approved', 'LU', '1 h ago', '10 Feb', '2d overdue', 'None', 'red'),
+        ('Lupin · S4-E2', 'Episode', 'rev', 'In review', 'RF', '4 min ago', '14 Feb', '2d', 'None', 'amber'),
+        ('Community · S6-E5', 'Episode', 'prog', 'In progress', 'DV', '20 min ago', '17 Feb', '5d', '3 fields', 'amber'),
         ('Long Story Short · S1-E3', 'Episode', 'pend', 'Pending review', 'SO', '2 d ago', '8 Mar', '', 'None', ''),
         ('Lupin · S4-E7 (FR)', 'Episode', 'prog', 'In progress', 'CL', '1 h ago', '17 Mar', '', '5 fields', '')]
 WARN = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2 14.4 13H1.6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 6.4v3M8 11v.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>'
@@ -10,7 +10,7 @@ CLK = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" f
 def _table(opt):
     h = '<div class="tbl o%s"><div class="r h"><div></div><div>Content</div><div>Type</div><div>Status</div><div>Editors</div><div>Updated</div><div>Release</div><div>Blockers</div></div>' % opt
     for n, t, k, kl, ed, up, d, tag, bl, u in ROWS:
-        badge = f'<span class="bd">{WARN if u == "red" else CLK}{tag}</span>' if u else ''
+        badge = f'<span>({tag})</span>' if u else ''
         h += (f'<div class="r {u}"><div class="th"></div><div class="nm">{n}</div><div class="mu">{t}</div><div><span class="chip c-{k}"><i></i>{kl}</span></div>'
               f'<div><span class="av">{ed}</span></div><div class="mu">{up}</div><div class="dt"><span>{d}</span>{badge}</div><div class="mu">{bl}</div></div>')
     return h + '</div>'
@@ -28,23 +28,21 @@ CSS = '''*{box-sizing:border-box}html,body{margin:0}body{background:#0A0A0A;colo
 .chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px 0 8px;border:1px solid;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap}.chip i{width:8px;height:8px;border-radius:50%;background:currentColor}
 .c-prog{color:#A9B6C6;background:#1C2028;border-color:#2C323C}.c-pend{color:#E8A6C4;background:#2A1B23;border-color:#3D2A34}.c-rev{color:#8FC2EF;background:#16222E;border-color:#243444}.c-appr{color:#8FD4A6;background:#16241B;border-color:#24382B}
 .r:not(.h):hover{background:#1A1A19}
-/* 1: badge + whole-row wash */
-.o1 .red{background:rgba(229,72,77,.075)}.o1 .red:hover{background:rgba(229,72,77,.14)}.o1 .amber{background:rgba(255,197,61,.055)}.o1 .amber:hover{background:rgba(255,197,61,.11)}
-.o1 .red .dt>span{color:#FF9592}.o1 .amber .dt>span{color:#FFCA16}
-/* 2: badge + ring around the whole row, neutral fill */
-.o2 .red,.o2 .amber{margin:3px 6px;border-radius:7px;border-bottom:0;padding:8px 8px}
-.o2 .red{box-shadow:inset 0 0 0 1px rgba(229,72,77,.5)}.o2 .red:hover{background:rgba(229,72,77,.1)}
-.o2 .amber{box-shadow:inset 0 0 0 1px rgba(255,197,61,.4)}.o2 .amber:hover{background:rgba(255,197,61,.08)}
-/* 3: tiered, only overdue gets the wash, due-soon gets the badge */
-.o3 .red{background:rgba(229,72,77,.10)}.o3 .red:hover{background:rgba(229,72,77,.17)}.o3 .red .bd{background:#E5484D;color:#fff;border-color:#E5484D}.o3 .red .dt>span{color:#FF9592}
-.o3 .amber .dt>span{color:#FFCA16}
+/* A as shown before: Radix step 2 rows, step 11 text */
+.o0 .red{background:#201314}.o0 .red:hover{background:#3B1219}.o0 .red .dt>span{color:#FF9592}
+.o0 .amber{background:#1D180F}.o0 .amber:hover{background:#302008}.o0 .amber .dt>span{color:#FFCA16}
+/* A subtle: a barely warm lift, hover one step up, muted date text */
+.o1 .red{background:#171313}.o1 .red:hover{background:#1F1616}.o1 .red .dt>span{color:#D9A4A2}
+.o1 .amber{background:#16140F}.o1 .amber:hover{background:#1D1A12}.o1 .amber .dt>span{color:#D3BC84}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}'''
 
-TXT = {'1': ('Badge + row wash', 'Stripe-style badge with an icon, and the whole row takes a faint wash of the same colour. Hover raises the wash. Both urgent tiers glow.'),
-       '2': ('Badge + row outline', 'Neutral fill, a full outline around the urgent row (not a left stroke) and the badge. Reads as a highlighted card, hover fills it lightly.'),
-       '3': ('Tiered', 'Only the overdue row gets the wash and a solid red badge, due-soon rows get an amber badge and date only. The strongest signal is kept for the one thing that is already late.')}
+TXT = {'0': ('A, as before', 'Radix dark step 2 rows, bright step 11 date.'),
+       '1': ('A, subtle', 'Same logic, a much smaller lift: each urgent row is only a shade warmer than its neighbours, hover goes one step up, the date text is muted. The status chip carries more colour than the row does.')}
 
-def page(opt):
-    t, d = TXT[opt]
+def page(_opt=None):
+    out = ''
+    for opt in ('1', '0'):
+        t, d = TXT[opt]
+        out += f'<h2>{t}</h2><p class="n">{d}</p><div class="sc" style="margin-bottom:40px">{_table(opt)}</div>'
     return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>Urgency {opt}</title><style>{CSS}</style></head><body><div class="w"><h2>{opt}. <span>{t}</span></h2><p class="n">{d}</p><div class="sc">{_table(opt)}</div></div></body></html>')
+            f'<title>Urgency A subtle</title><style>{CSS}</style></head><body><div class="w">{out}</div></body></html>')
