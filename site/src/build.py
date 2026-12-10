@@ -142,12 +142,13 @@ def hero():
     rep = [('<b>Category</b>B2B SaaS, Enterprise CMS', '<b>Category</b>B2B SaaS, Streaming CMS'), ('<h1>Rejections that tell the editor exactly what to fix</h1>', '<h1>Fewer review rounds from <br class="dbr">delivery to release</h1>'),
            ('<p class="lead">Backlot is where streaming services prepare films and series for release, one region at a time. I designed the review loop between editor and publisher, so a rejection is a list of reasons pinned to fields, not a vague note.</p>',
             '<p class="lead">Backlot is a concept CMS for streaming teams, taking films and series from delivery to release, region by region. I designed the whole workflow for both sides: publisher and editor.</p>'),
-           ('<b>Context</b>Solo concept. The take-home that got me hired for my last role, rebuilt and extended.', '<b>Context</b>The take-home that got me hired for my last role, rebuilt and extended.'),
-           ('<b>Date</b>2026', '<b>Date</b>2026. Take-home: 7 days, extended over 2 weeks</div><div><b>Status</b>Concept, Not Shipped'), ('<b>My role</b>Product Designer, end to end', '<b>My role</b>Solo project: research, flows, UI, prototypes')]
+           ('<b>Context</b>Solo concept. The take-home that got me hired for my last role, rebuilt and extended.', '<b>Context</b>The case that won me a product designer role, rebuilt and extended.'),
+           ('<b>Date</b>2026', '<b>Date</b>2026. Built in 7 days, extended over 2 weeks</div><div><b>Status</b>Concept'), ('<b>My role</b>Product Designer, end to end', '<b>My role</b>Solo project: research, flows, UI, prototypes')]
     for o, n in rep:
         assert o in h, o[:40]
         h = h.replace(o, n)
-    return h.replace(GH + 'shots/roles/ed-dashboard.webp', GH + 'shots/v2/ed-dashboard.webp?v=4')
+    h = h.replace('alt="Backlot editor dashboard: blockers, counts, items in progress and upcoming releases"', 'alt="Publisher review of Sherlock Holmes: two flagged rows and a list of two rejection reasons"')
+    return h.replace(GH + 'shots/roles/ed-dashboard.webp', GH + 'shots/v2/reject.webp?v=6')
 
 MINI = '<i></i><b>Pending Approval</b><u></u><u></u><u></u>'
 PROJ = [('backlot', 'Backlot', 'Fewer review rounds from delivery to release.', GH + 'shots/v2/ed-dashboard.webp?v=4'),
