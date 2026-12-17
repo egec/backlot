@@ -58,16 +58,16 @@ def build():
              + srow('lupin-s4.jpg', 'Lupin, S4-E2', 'Episode', 'rev', ['rivard', 'ferrer'], '4 min ago', '14 Feb (2d left)', 'None', 'sp-amber')
              + srow('community.jpg', 'Community · S6-E5', 'Episode', 'prog', ['duval'], '20 min ago', '17 Feb (5d left)', '3 fields', 'sp-amber')
              + srow('lss.jpg', 'Long Story Short, S1-E3', 'Episode', 'pend', ['sorensen'], '2 d ago', '8 Mar (24d left)', 'None', '')
-             + srow('lupin-s4.jpg', 'Lupin · S4-E7 (FR)', 'Episode', 'prog', ['cro', 'lund'], '1 h ago', '17 Mar (33d left)', '5 fields', '')
+             + srow('lupin-s4.jpg', 'Lupin · S4-E7 (French)', 'Episode', 'prog', ['cro', 'lund'], '1 h ago', '17 Mar (33d left)', '5 fields', '')
              + '</div>'
-             + note('Rows turn amber when the release is within 7 days and red once the date has passed without publishing. Driven by days until release, never by row position or waiting time. The status chip stays the same.') + '</div>')
+             + note('Rows take the warning colour when the release is within 7 days and turn red once the date has passed without publishing. Driven by days until release, never by row position or waiting time. The status chip stays the same.') + '</div>')
     def prov(tag, tagcls, icon, f, n):
         return f'<div class="ds-cell"><span class="ds-tag {tagcls}">{ph(icon)}{tag}</span>{f}{note(n)}</div>'
     provs = ('<div class="ds-panel ds-prov">'
              + prov('Verified', '', 'verified', field('Runtime', '24:31'), 'Read from the media file. Cannot be edited.')
              + prov('Source', '', 'source', field('Genre', 'Crime, Drama', icon='unlock'), 'From the delivery. Unlock to edit.')
              + prov('Suggested', 'ds-tag-ai', 'spark', '<div class="ds-fl"><span class="ds-k">Keywords</span><div class="ds-f ds-f-ai">' + ph('spark', 'ds-ic ds-ai') + '<span class="ds-v ds-strong">Heist, Paris, revenge</span>' + ph('check', 'ds-ic ds-ai') + '</div></div>', 'Proposed by the system. Nothing is written until you accept.')
-             + prov('Manual', '', 'pencil', field('Localised title (ES)', '<span class="ds-strong">El collar de la reina</span>', 'filled'), 'Typed by an editor. Pinned against the next delivery.')
+             + prov('Manual', '', 'pencil', field('Localised title (Spanish)', '<span class="ds-strong">El collar de la reina</span>', 'filled'), 'Typed by an editor. Pinned against the next delivery.')
              + '</div>')
     lockf = lambda: field('Age rating', '12', icon='lock')
     def prow(label, ch, a, b, last=False):
@@ -95,12 +95,12 @@ def build():
              + '<div class="ds-cell"><span class="ds-k">Status</span><div class="ds-sws">' + ''.join(sw(c) for c in ['#A9B6C6', '#E8A6C4', '#8FC2EF', '#8FD4A6', '#D4B0E8', '#F0A19A', '#A3A196', '#89887D']) + '</div>' + note('One hue per status, except Published, which stays neutral. Never accent, never amber.') + '</div>'
              + '<div class="ds-cell"><span class="ds-k">Provenance</span><div class="ds-sws"><i class="ds-sw" style="border:1px solid #3A3937"></i><i class="ds-sw ds-sw-ai">' + ph('spark', 'ds-ic ds-ai ds-sm') + '</i><i class="ds-sw" style="background:#191919;border:1px solid #5C5954"></i></div>' + note('Measured and asserted share a quiet edge. Suggested gets an accent edge and a sparkle. Manual lifts one step.') + '</div>'
              + '<div class="ds-cell"><span class="ds-k">AI</span><div class="ds-sws"><i class="ds-sw" style="background:#D2CEFD"></i><i class="ds-sw" style="background:rgba(145,132,217,.12);border:1px solid #423A6A"></i></div>' + note('Accent 300 ink and the 12% tint, used only for proposals.') + '</div>'
-             + '<div class="ds-cell"><span class="ds-k">Urgency</span><div class="ds-sws"><i class="ds-sw" style="background:#D2983F"></i><i class="ds-sw" style="background:#EC5B57"></i></div>' + note('Amber inside 7 days of release. Red once release has passed.') + '</div></div>')
+             + '<div class="ds-cell"><span class="ds-k">Urgency</span><div class="ds-sws"><i class="ds-sw" style="background:#D2983F"></i><i class="ds-sw" style="background:#EC5B57"></i></div>' + note('Warning inside 7 days of release. Red once release has passed.') + '</div></div>')
     sec = lambda t, lead, body: f'<div class="ds-sec"><h3 class="ds-title">{t}</h3>' + (f'<p class="ds-lead">{lead}</p>' if lead else '') + body + '</div>'
     return ('<section class="cs-dsec" data-nav-label="Design system" id="design-system"><div class="ds-in"><div class="ds-head"><span class="cs-num">05</span><h2 class="cs-title">Design system</h2></div><div class="ds-show">'
             + sec('Eight states, one icon family', 'Status tells you where the work is. Availability tells you what viewers can see.',
                   '<div class="ds-panel ds-chips"><p class="ds-rl">Workflow status</p>' + chips + '</div>' + avail)
-            + sec('Every colour stands for one thing', 'Published has no hue, because most of the library ends up there. Amber and red mean urgency, nothing else.', found)
+            + sec('Every colour stands for one thing', 'Published has no hue, because most of the library ends up there. Warning and red mean urgency, nothing else.', found)
             + sec('Only the release date can make a row urgent', 'The release date is the only thing the team cannot move, so it is the only thing that raises urgency.', spine)
             + sec('Verified means measured, source means asserted', 'Only a source value can be wrong, so only a source value can be unlocked.', provs)
             + sec('Permissions live in the component', 'The page is the same for both roles. Each row knows who is looking and what state the item is in.', perms)

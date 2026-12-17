@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded',mark);new MutationObserver(mark).ob
 <span style="display:inline-flex;align-items:center;box-sizing:border-box;height:24px;padding:0 10px 0 8px;gap:6px;border-radius:6px;background:var(--st-rejected-bg);border:1px solid var(--st-rejected-line);font-size:12px;font-weight:500;line-height:16px;color:var(--st-rejected-ink);white-space:nowrap;flex:none;vertical-align:middle"><svg viewBox="0 0 16 16" aria-hidden="true" style="display:block;width:14px;height:14px;flex:none;color:var(--st-rejected)"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M5.9 5.9l4.2 4.2M10.1 5.9l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg><span style="display:block">Rejected</span></span>
 </div>
 <div style="display:flex;align-items:center;gap:10px;margin-top:6px;font-size:12px;color:var(--color-neutral-500)">
-<span>L'ombre du père</span><span style="color:var(--color-neutral-700)">·</span><span>Spain (ES)</span><span style="color:var(--color-neutral-700)">·</span><span>24:31</span>
+<span>L'ombre du père</span><span style="color:var(--color-neutral-700)">·</span><span>Spain</span><span style="color:var(--color-neutral-700)">·</span><span>24:31</span>
 </div>
 </div>
 <sc-if value="{{ allDone }}" hint-placeholder-val="{{ false }}"><div role="button" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;min-width:96px;max-width:240px;padding:0 16px;border-radius:var(--radius-md);background:var(--color-accent);border:1px solid var(--color-accent);color:var(--color-bg);font-size:12.5px;font-weight:500;white-space:nowrap;cursor:pointer;flex:none" tabindex="0" style-hover="background:var(--color-accent-400);border-color:var(--color-accent-400)" style-active="background:var(--color-accent-600);border-color:var(--color-accent-600);transform:translateY(1px)" style-focus="outline:none;box-shadow:0 0 0 2px var(--color-bg),0 0 0 4px var(--color-accent-300)">Submit for review</div></sc-if><sc-if value="{{ notAllDone }}" hint-placeholder-val="{{ true }}"><div role="button" aria-disabled="true" tabindex="0" data-tip="Resolve every reason first" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;min-width:96px;max-width:240px;padding:0 16px;border-radius:var(--radius-md);background:var(--color-accent);border:1px solid var(--color-accent);color:var(--color-bg);font-size:12.5px;font-weight:500;white-space:nowrap;cursor:default;flex:none;opacity:.45" style-focus="outline:none;box-shadow:0 0 0 2px var(--color-bg),0 0 0 4px var(--color-accent-300)">Submit for review</div></sc-if>
@@ -155,7 +155,7 @@ document.addEventListener('DOMContentLoaded',mark);new MutationObserver(mark).ob
 </div>
 <div style="display:flex;flex-direction:column;gap:6px">
 <div style="display:flex;align-items:center;gap:9px">
-<span style="font-size:12px;letter-spacing:.01em;color:var(--color-neutral-400)">Localised title (ES)</span>
+<span style="font-size:12px;letter-spacing:.01em;color:var(--color-neutral-400)">Localised title (Spanish)</span>
 
 </div>
 <div style="position:relative">
@@ -165,7 +165,7 @@ document.addEventListener('DOMContentLoaded',mark);new MutationObserver(mark).ob
 </div>
 <div style="display:flex;flex-direction:column;gap:6px;grid-column:span 2">
 <div style="display:flex;align-items:center;gap:9px">
-<span style="font-size:12px;letter-spacing:.01em;color:var(--color-neutral-400)">Synopsis (ES)</span><sc-if value="{{ synOpen }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--color-danger-ink)" data-tip="Rejection reason 2 is on this field"><i class="ph ph-arrow-u-up-left" style="font-size:12px"></i>To resolve</span></sc-if><sc-if value="{{ synDone }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--color-neutral-500)"><i class="ph ph-check" style="font-size:12px"></i>Resolved</span></sc-if>
+<span style="font-size:12px;letter-spacing:.01em;color:var(--color-neutral-400)">Synopsis (Spanish)</span><sc-if value="{{ synOpen }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--color-danger-ink)" data-tip="Rejection reason 2 is on this field"><i class="ph ph-arrow-u-up-left" style="font-size:12px"></i>To resolve</span></sc-if><sc-if value="{{ synDone }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--color-neutral-500)"><i class="ph ph-check" style="font-size:12px"></i>Resolved</span></sc-if>
 
 </div>
 <div style="position:relative">
@@ -271,7 +271,7 @@ document.addEventListener('DOMContentLoaded',mark);new MutationObserver(mark).ob
 </div>
 <div style="grid-column:span 2;min-width:0;display:flex;flex-direction:column;gap:5px">
 <div style="display:flex;align-items:center;gap:8px;min-height:22px">
-<span style="font-size:12px;letter-spacing:.01em;color:var(--color-neutral-500)">Synopsis (EN)</span>
+<span style="font-size:12px;letter-spacing:.01em;color:var(--color-neutral-500)">Synopsis (English)</span>
 </div>
 <div style="padding:9px 11px;border-radius:var(--radius-md);border:1px solid var(--color-neutral-800);display:flex;align-items:center;gap:10px">
 <span style="flex:1;min-width:0;font-size:13px;color:var(--color-neutral-400);text-wrap:pretty">Assane closes in on the Pellegrini estate as the auction begins.</span><i class="ph ph-lock-simple-open" style="font-size:14px;color:var(--color-neutral-500);flex:none" style-hover="color:var(--color-accent-300)" data-tip="Unlock this field to edit" aria-label="Unlock this field to edit"></i>
@@ -316,14 +316,14 @@ document.addEventListener('DOMContentLoaded',mark);new MutationObserver(mark).ob
 <div style="min-width:0;display:flex;flex-direction:column;gap:5px">
 <div style="min-height:22px;display:flex;align-items:center;font-size:12px;letter-spacing:.01em;color:var(--color-neutral-500)">Audio tracks</div>
 <div style="min-width:0;padding:9px 11px;border-radius:var(--radius-md);border:1px solid var(--color-neutral-800);display:flex;align-items:center;gap:10px">
-<span style="flex:1;min-width:0;font-size:13px;color:var(--color-neutral-400);text-wrap:pretty">ES 5.1 · EN 2.0</span>
+<span style="flex:1;min-width:0;font-size:13px;color:var(--color-neutral-400);text-wrap:pretty">Spanish 5.1 · English 2.0</span>
 
 </div>
 </div>
 <div style="min-width:0;display:flex;flex-direction:column;gap:5px">
 <div style="min-height:22px;display:flex;align-items:center;font-size:12px;letter-spacing:.01em;color:var(--color-neutral-500)">Subtitle tracks</div>
 <div style="min-width:0;padding:9px 11px;border-radius:var(--radius-md);border:1px solid var(--color-neutral-800);display:flex;align-items:center;gap:10px">
-<span style="flex:1;min-width:0;font-size:13px;color:var(--color-neutral-400);text-wrap:pretty">EN · ES</span>
+<span style="flex:1;min-width:0;font-size:13px;color:var(--color-neutral-400);text-wrap:pretty">English · Spanish</span>
 
 </div>
 </div>
@@ -350,7 +350,7 @@ document.addEventListener('DOMContentLoaded',mark);new MutationObserver(mark).ob
 <div style="width:372px;flex:none;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:20px 26px 24px;border-left:1px solid var(--color-neutral-900)">
 <div style="display:flex;flex-direction:column;border-radius:var(--radius-md);background:var(--color-surface);padding-bottom:16px">
 <div style="display:flex;align-items:center;gap:10px;padding:15px 16px 0"><div style="font-size:13px;font-weight:500;color:var(--color-text)">Readiness in Spain</div><div style="flex:1"></div><span style="font-size:11px;color:var(--color-neutral-600)">{{ ckPass }} of 5 passed</span></div>
-<div style="font-size:11.5px;color:var(--color-neutral-500);padding:8px 16px 0;line-height:1.5;text-wrap:pretty">What has to be true before Episode 2 can be scheduled for Spain (ES).</div>
+<div style="font-size:11.5px;color:var(--color-neutral-500);padding:8px 16px 0;line-height:1.5;text-wrap:pretty">What has to be true before Episode 2 can be scheduled for Spain.</div>
 <div style="margin:16px 16px 0;border-radius:var(--radius-md);background:var(--color-surface-sunken);padding:12px 13px">
 <div style="font-size:12px;font-weight:500;color:var(--color-text)">Automatic checks</div>
 <div style="display:flex;flex-direction:column;gap:8px;margin-top:11px">
@@ -438,7 +438,7 @@ class Component extends DCLogic {
     const ok = { age: !!age, title: title.trim().length > 0, syn: syn.trim().length >= 20 };
     const R = [
       { k: 'age', id: 'in-age', field: 'Age rating', cat: 'Compliance', text: 'Spain needs the ICAA rating for this episode. Set it to 16 before resubmitting.' },
-      { k: 'syn', id: 'in-syn', field: 'Synopsis (ES)', cat: 'Localization', text: 'The Spanish synopsis is empty, so the Spain catalogue falls back to French. Please write it before resubmitting.' }
+      { k: 'syn', id: 'in-syn', field: 'Synopsis (Spanish)', cat: 'Localization', text: 'The Spanish synopsis is empty, so the Spain catalogue falls back to French. Please write it before resubmitting.' }
     ];
     const act = f => e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } };
     const scrollTo = el => { let p = el.parentElement; while (p && !/(auto|scroll)/.test(getComputedStyle(p).overflowY)) p = p.parentElement; if (!p) return; const y = el.getBoundingClientRect().top - p.getBoundingClientRect().top + p.scrollTop - 40; p.scrollTo({ top: Math.max(0, y), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
@@ -449,7 +449,7 @@ class Component extends DCLogic {
     const n = R.filter(r => !ok[r.k]).length;
     const goGenre = () => { const el = document.getElementById('f-genre'); if (el) scrollTo(el); };
     const yn = (label, v) => ({ label, val: v ? 'Yes' : 'No', ok: v, bad: !v });
-    const epChecks = [yn('Age rating set', ok.age), yn('Localised title (ES)', ok.title), yn('Synopsis (ES)', ok.syn), yn('Local language track', true), { label: 'Rights window covers premiere', val: 'to 2029', ok: true, bad: false }];
+    const epChecks = [yn('Age rating set', ok.age), yn('Localised title (Spanish)', ok.title), yn('Synopsis (Spanish)', ok.syn), yn('Local language track', true), { label: 'Rights window covers premiere', val: 'to 2029', ok: true, bad: false }];
     const open = 5 - (ok.age ? 1 : 0) - (ok.title ? 1 : 0) - (ok.syn ? 1 : 0);
     const dirty = !!(age || title || syn);
     return { reasons, toResolve: n, cntColor: n ? 'var(--color-accent-300)' : 'var(--color-neutral-500)', allDone: n === 0, notAllDone: n > 0,

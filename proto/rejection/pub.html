@@ -121,8 +121,8 @@ button,textarea,select{font:inherit;color:inherit}
  <div>
   <div class="hd"><img src="ep.webp" alt=""><div>
    <h1>Episode 2 <span class="chip rev"><i class="ph ph-circle-half" style="font-size:13px"></i>In review</span></h1>
-   <div class="sub">L’ombre du père, Spain (ES), 24:31, licensed to 9 Feb 2029</div>
-   <div class="kv"><div><small>Submitted</small><span>2 h ago by Alex Rivard</span></div><div><small>Release</small><span>17 Feb 2026 (5d)</span></div><div><small>Fields</small><span id="fsum">41 complete, none flagged</span></div></div>
+   <div class="sub">L’ombre du père, Spain, 24:31, licensed to 9 Feb 2029</div>
+   <div class="kv"><div><small>Submitted</small><span>2 h ago by Alex Rivard</span></div><div><small>Release</small><span>17 Feb 2026 (5d left)</span></div><div><small>Fields</small><span id="fsum">41 complete, none flagged</span></div></div>
    <div class="acts"><button class="btn" type="button"><i class="ph ph-play"></i>Play master</button><button class="btn" type="button"><i class="ph ph-arrow-square-out"></i>Compare with last version</button></div>
   </div></div>
   <div class="notes"><h3><i class="ph ph-chat-circle" style="font-size:14px;color:var(--n5)"></i>Notes from the editor <em>2</em></h3>
@@ -141,8 +141,8 @@ button,textarea,select{font:inherit;color:inherit}
 (function(){
 const $=id=>document.getElementById(id),emit=(e,d)=>{try{window.onPub&&window.onPub(e,d)}catch(x){}};
 const G=[['Core',[['title','Title','L’ombre du père'],['otitle','Original title','L’ombre du père'],['genre','Genre','Crime, Drama'],['age','Age rating','Not set',1]]],
- ['Synopsis & credits',[['synen','Synopsis (EN)','Assane closes in on the Pellegrini estate as the auction begins.'],['synfr','Synopsis (FR)','Assane se rapproche du domaine Pellegrini alors que la vente commence.'],['synes','Synopsis (ES)','Not provided',1],['dir','Director','Ludovic Bernard'],['cast','Principal cast','9 credited, order confirmed']]],
- ['Rights & release',[['terr','Territory','Spain (ES)'],['rel','Release date','17 Feb 2026'],['win','Licence window','to 9 Feb 2029'],['aud','Audio tracks','ES, FR, EN 5.1'],['subs','Subtitles','ES, EN']]]];
+ ['Synopsis & credits',[['synen','Synopsis (English)','Assane closes in on the Pellegrini estate as the auction begins.'],['synfr','Synopsis (French)','Assane se rapproche du domaine Pellegrini alors que la vente commence.'],['synes','Synopsis (Spanish)','Not provided',1],['dir','Director','Ludovic Bernard'],['cast','Principal cast','9 credited, order confirmed']]],
+ ['Rights & release',[['terr','Territory','Spain'],['rel','Release date','17 Feb 2026'],['win','Licence window','to 9 Feb 2029'],['aud','Audio tracks','Spanish, French, English 5.1'],['subs','Subtitles','Spanish, English']]]];
 const CAT={age:'Compliance',synes:'Localization'},SUG={age:'Spain needs the ICAA rating for this episode. Set it to 16 before resubmitting.',synes:'The Spanish synopsis is empty, so the Spain catalogue falls back to French. Please write it before resubmitting.'},SHORT={age:'Spain needs the ICAA rating',synes:'Spanish synopsis missing'};
 const reasons=[];let editing=null,typing=0;
 $('rows').innerHTML=G.map(g=>'<div class="grp"><h4>'+g[0].toUpperCase()+'</h4>'+g[1].map(r=>'<div class="row" data-k="'+r[0]+'"><div class="ln"><span class="lb">'+r[1]+'</span><span class="vl'+(r[3]?' mu':'')+'">'+r[2]+'</span><span class="ok"><i class="ph ph-check"></i><button class="add" type="button" data-add><i class="ph ph-chat-circle"></i>Add comment</button><button class="btn unf" type="button" data-unf><i class="ph ph-flag"></i>Unflag</button></span></div><div class="fl"></div><div class="ed"><textarea placeholder="What needs to change" aria-label="Comment for '+r[1]+'"></textarea><div class="b"><button class="btn gh" type="button" data-cancel>Cancel</button><button class="btn pri" type="button" data-save disabled>Save</button></div></div></div>').join('')+'</div>').join('');

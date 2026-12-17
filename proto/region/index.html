@@ -134,7 +134,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let s=1,step=-1,auto=false,run=0,busy=false,visible=true,timer=null,tipOn=false,tipTimer=null;
 const sleep=ms=>new Promise(r=>{timer=setTimeout(r,ms)});
 const D=()=>pg.contentDocument;
-const trig=()=>[...D().querySelectorAll('[role=button]')].find(e=>/\((ES|FR|DE|UK)\)/.test(e.textContent)&&e.getBoundingClientRect().width>150);
+const trig=()=>[...D().querySelectorAll('[role=button]')].find(e=>e.getAttribute('aria-label')==='Region scope');
 const opt=n=>[...D().querySelectorAll('[role=option]')].find(e=>e.textContent.includes(n));
 const STEPS=[
   {s:1,t:trig,tip:'This is Lupin Season 4 as Spain sees it: 1 of 8 episodes ready. Open the region menu.'},
