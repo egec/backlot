@@ -119,13 +119,13 @@ def zoom(n, f, steps, medias, after='', nav=False, head_html=None, note='', show
             f'<div class="zs-stick"><div class="zs-frame">{ctl}<div class="zs-view" style="aspect-ratio:{medias[0]["w"]}/{medias[0]["h"]}">{ms}</div></div>'
             f'<div class="zs-foot"><div class="zs-bar">{bars}</div></div></div></div></div>{after}</div>')
 
-IMG_SEASON = dict(type='img', src=GH + 'shots/v2/season-assets.webp?v=8', w=2738, h=1712, alt='Season 4 in Spain: region selector, readiness panel, personalized thumbnails')
-IMG_EP2 = dict(type='img', src=GH + 'shots/v2/ep2.webp?v=8', w=2880, h=1800, alt='Episode 2 metadata page: needs your input, values from the delivery, AI flags')
-IMG_AI = dict(type='img', src=GH + 'shots/v2/ep2-ai-w.webp?v=8', w=2280, h=1220, alt='The episode page with its checks panel: rule checks above, AI suggestions with their evidence below', cap='The checks panel on the episode page')
-IMG_REJ = dict(type='img', cap='What the publisher sees while reviewing', src=GH + 'shots/v2/reject.webp?v=7', w=2880, h=1800, alt='Publisher review of Sherlock Holmes: two flagged rows and a list of two rejection reasons')
-IMG_UP3 = dict(type='img', src=GH + 'shots/v2/upload-modal.webp?v=5', w=2738, h=1712, alt='Upload drop zone open over the assets list')
-IMG_UP15 = dict(type='img', src=GH + 'shots/v2/upload-widget.webp?v=8', w=2738, h=1712, alt='Season 4 in Spain with the upload result in the corner and 15 files waiting in the readiness panel')
-IMG_AS = dict(type='img', src=GH + 'shots/v2/assets.webp?v=5', w=2738, h=1712, alt='Assets: the delivery batch with a state per file, and the content list with completeness per title')
+IMG_SEASON = dict(type='img', src=GH + 'shots/v2/season-assets.webp?v=9', w=2738, h=1712, alt='Season 4 in Spain: region selector, readiness panel, personalized thumbnails')
+IMG_EP2 = dict(type='img', src=GH + 'shots/v2/ep2.webp?v=9', w=2880, h=1800, alt='Episode 2 metadata page: needs your input, values from the delivery, AI flags')
+IMG_AI = dict(type='img', src=GH + 'shots/v2/ep2-ai-w.webp?v=9', w=2280, h=1220, alt='The episode page with its checks panel: rule checks above, AI suggestions with their evidence below', cap='The checks panel on the episode page')
+IMG_REJ = dict(type='img', cap='What the publisher sees while reviewing', src=GH + 'shots/v2/reject.webp?v=8', w=2880, h=1800, alt='Publisher review of Sherlock Holmes: two flagged rows and a list of two rejection reasons')
+IMG_UP3 = dict(type='img', src=GH + 'shots/v2/upload-modal.webp?v=6', w=2738, h=1712, alt='Upload drop zone open over the assets list')
+IMG_UP15 = dict(type='img', src=GH + 'shots/v2/upload-widget.webp?v=9', w=2738, h=1712, alt='Season 4 in Spain with the upload result in the corner and 15 files waiting in the readiness panel')
+IMG_AS = dict(type='img', src=GH + 'shots/v2/assets.webp?v=6', w=2738, h=1712, alt='Assets: the delivery batch with a state per file, and the content list with completeness per title')
 VID_UP = dict(type='video', src=GH + 'upload.mp4?v=25', poster=GH + 'posters/upload.jpg?v=25', w=2054, h=1284)
 VID_AS = dict(type='video', src=GH + 'assets-filters.mp4?v=23', poster=GH + 'posters/assets-filters.jpg?v=23', w=2054, h=1284)
 
@@ -148,10 +148,10 @@ def hero():
         assert o in h, o[:40]
         h = h.replace(o, n)
     h = h.replace('alt="Backlot editor dashboard: blockers, counts, items in progress and upcoming releases"', 'alt="Publisher review of Sherlock Holmes: two flagged rows and a list of two rejection reasons"')
-    return h.replace(GH + 'shots/roles/ed-dashboard.webp', GH + 'shots/v2/reject.webp?v=7')
+    return h.replace(GH + 'shots/roles/ed-dashboard.webp', GH + 'shots/v2/reject.webp?v=8')
 
 MINI = '<i></i><b>Pending Approval</b><u></u><u></u><u></u>'
-PROJ = [('backlot', 'Backlot', 'Fewer review rounds from delivery to release.', GH + 'shots/v2/ed-dashboard.webp?v=5'),
+PROJ = [('backlot', 'Backlot', 'Fewer review rounds from delivery to release.', GH + 'shots/v2/ed-dashboard.webp?v=6'),
         ('bilge', 'BİLGE', 'Customs software <span class="nw">where ‘Register’</span> starts a legal clock.', GH + 'shots/bilge/b-queue-th.webp'),
         ('data-health', 'Data health', 'Making broken customer data visible where marketers build their audiences', GH + 'shots/dh/thumb.webp'),
         # ('uwaverde', 'UwaVerde', 'A website and member portal for&nbsp;an<br>NGO I co-founded.', 'https://s3.amazonaws.com/webflow-prod-assets/67a7e306e38056dfa249a42d/691de9a378fcaab7283af4c8_HomePage%20(1)%20(1)-p-1080.png')
@@ -226,10 +226,10 @@ def still(n, f, steps, medias, after='', nav=False, note=''):
 def simple(n, f, media, nav=False, after=''):
     return f'<div class="bl2-t bl2-f{" first" if nav else ""}">{head(n, f, nav=nav)}{media_box(media)}{after}</div>'
 
-IMG_ED_DASH = dict(type='img', src=GH + 'shots/v2/ed-dashboard.webp?v=5', w=2880, h=1800, alt='Editor dashboard: unassigned files banner, counts, items in progress, upcoming releases, activity and what is blocking')
-IMG_PUB_DASH = dict(type='img', src=GH + 'shots/v2/pub-dashboard.webp?v=5', w=2880, h=1800, alt='Publisher dashboard: what airs this week, review counts, pending review, upcoming releases and deliveries this week')
-IMG_ED_WORK = dict(type='img', src=GH + 'shots/v2/ed-workspace.webp?v=5', w=2880, h=1800, alt='Editor workspace: workflow table filtered by status, rejections as cards, uploads panel in the corner')
-IMG_PUB_WORK = dict(type='img', src=GH + 'shots/v2/pub-reviews.webp?v=6', w=2880, h=1800, alt='Publisher reviews: review queue by status and review history')
+IMG_ED_DASH = dict(type='img', src=GH + 'shots/v2/ed-dashboard.webp?v=6', w=2880, h=1800, alt='Editor dashboard: unassigned files banner, counts, items in progress, upcoming releases, activity and what is blocking')
+IMG_PUB_DASH = dict(type='img', src=GH + 'shots/v2/pub-dashboard.webp?v=6', w=2880, h=1800, alt='Publisher dashboard: what airs this week, review counts, pending review, upcoming releases and deliveries this week')
+IMG_ED_WORK = dict(type='img', src=GH + 'shots/v2/ed-workspace.webp?v=6', w=2880, h=1800, alt='Editor workspace: workflow table filtered by status, rejections as cards, uploads panel in the corner')
+IMG_PUB_WORK = dict(type='img', src=GH + 'shots/v2/pub-reviews.webp?v=7', w=2880, h=1800, alt='Publisher reviews: review queue by status and review history')
 
 def features():
     """Nine features, most telling first, with an index so a skimmer sees all nine at once."""
@@ -681,7 +681,7 @@ def work(v='b', hero=''):
     lead = [
         ('backlot', '01', 'Backlot', 'Fewer review rounds from delivery to release',
          'A CMS where streaming teams take films and series from delivery to release. I designed the whole workflow for editors and publishers.',
-         ['B2B SaaS', 'Streaming CMS', '2026'], GH + 'shots/v2/ed-dashboard.webp?v=5', 'Backlot editor dashboard', GH + 'content-tour-fast.mp4?v=25'),
+         ['B2B SaaS', 'Streaming CMS', '2026'], GH + 'shots/v2/ed-dashboard.webp?v=6', 'Backlot editor dashboard', GH + 'content-tour-fast.mp4?v=25'),
         ('bilge', '02', 'BİLGE', 'Customs software <span class="nw">where ‘Register’</span> starts a legal clock',
          'Customs software for the Ministry of Trade, designed from the system specifications and backend rules.',
          ['GovTech', 'Customs Platform', '2022 to 2023'], GH + 'shots/bilge/b-detail.webp', 'BİLGE container tracking form detail', GH + 'bilge/preview.mp4'),
